@@ -1,0 +1,18 @@
+#!/bin/bash
+
+echo "Running custom assemble script..."
+
+# Copy all HTML files from /tmp/src to current directory
+cp -Rf /tmp/src/*.html ./
+
+# Generate build date in YYYY-mm-dd format
+DATE=$(date "+%F")
+
+# Create info.html with date and required text
+echo "$DATE" > ./info.html
+echo "Astra inclinant, sed non obligant" >> ./info.html
+
+# Call the original assemble script if it exists
+if [ -f /usr/libexec/s2i/assemble ]; then
+  /usr/libexec/s2i/assemble
+fi
